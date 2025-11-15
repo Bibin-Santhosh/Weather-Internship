@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+
+    <!-- Loading third party fonts -->
+    <link href="http://fonts.googleapis.com/css?family=Roboto:300,400,700|" rel="stylesheet" type="text/css">
+    <link href="{% static 'fonts/font-awesome.min.css' %}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Loading main css file -->
+
+  </head>
+
+  <body>
+
+    <div class="site-content">
+      <div class="site-header">
+        <div class="container">
+          <a href="{% url 'home' %}" class="branding">
+            <img src="{%static 'images/logo.png' %}" alt="" class="logo">
+            <div class="logo-type">
+              <h1 class="site-title"> Check Weather  </h1>
+            
+            </div>
+          </a>
+
+         
+        <div class="main-navigation">
+            <button type="button" class="menu-toggle"><i class="fa fa-bars"></i></button>
+            <ul class="menu">
+            
+
+            </ul> 
+          </div>
+
+          <div class="mobile-navigation"></div> 
+
+        </div>
+      </div> <!-- .site-header -->
+
+      <div class="hero" data-bg-image="{% static 'images/banner.jpg' %}">
+        <div class="container">
+          <form action="{%url 'result'%}" class="find-location" method="post">
+            {% csrf_token%}
+            <input type="text" name="city" placeholder="Enter your city name..." required>
+            <input type="submit" value="Find">
+          </form>
+
+        </div>
+      </div>
+        {% block content %}
+
+        {% endblock content %}
+
+      <footer class="site-footer">
+        <div class="container">
+         
+
+          <p >Copyright 2022, All rights reserved SIT</p>
+        </div>
+      </footer> <!-- .site-footer -->
+    </div>
+
+    <script src="{%static 'js/jquery-1.11.1.min.js' %}"></script>
+    <script src="{%static 'js/plugins.js' %}"></script>
+    <script src="{%static 'js/app.js' %}"></script>
+
+  </body>
+
+</html>

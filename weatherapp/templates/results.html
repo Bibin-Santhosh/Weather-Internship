@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{{ city_name }}{% endblock title %}</title>
+    <link href="http://fonts.googleapis.com/css?family=Roboto:300,400,700|" rel="stylesheet">
+    <link href="{% static 'fonts/font-awesome.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1">
+</head>
+<body>
+<div class="site-content">
+    <div class="site-header">
+        <div class="container">
+            <a href="{% url 'home' %}" class="branding">
+                <img src="{% static 'images/logo.png' %}" class="logo" alt="">
+                <div class="logo-type">
+                    <h1 class="site-title">Check Weather</h1>
+                </div>
+            </a>
+            <div class="main-navigation">
+                <button type="button" class="menu-toggle"><i class="fa fa-bars"></i></button>
+                <ul class="menu">
+                    <li class="menu-item current-menu-item"><a href="{% url 'home' %}">Home</a></li>
+                </ul>
+            </div>
+            <div class="mobile-navigation"></div>
+        </div>
+    </div>
+
+    <div class="hero" data-bg-image="{% static 'images/banner1.jpg' %}">
+        <div class="forecast-table">
+            <div class="container">
+                <div class="forecast-container">
+
+                    <!-- Current Day -->
+                    <div class="today forecast">
+                        <div class="forecast-header">
+                            <div class="day">{{ date }}</div>
+                            <div class="date">{% now "l" %}</div>
+                        </div>
+                        <div class="forecast-content">
+                            <div class="location">{{ city_name }}, {{ city_country }}</div>
+                            <div class="degree">
+                                <div class="num">{{ temp }}<sup>o</sup>C</div>
+                                <div class="forecast-icon">
+                                    <img src="http://openweathermap.org/img/wn/{{ icon }}@2x.png" alt="" width="90">
+                                </div>
+                            </div>
+                            <span><img src="{% static 'images/cloud.png' %}" style="height:25px; width:25px;"> {{ cloud }}%</span>
+                            <span><img src="{% static 'images/icon-wind.png' %}"> {{ wind }} km/h</span>
+                            <span><img src="{% static 'images/icon-compass.png' %}"> {{ degree }}<sup>o</sup></span>
+                            <span><img src="{% static 'images/hot.png' %}" style="height:25px; width:25px;"> {{ status|capfirst }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Forecast Loop -->
+                    {% if forecast %}
+    {% for f in forecast %}
+        <div class="forecast">
+            <div class="forecast-header">
+                <div class="day">{{ f.date }}</div>
+            </div>
+            <div class="forecast-content">
+                <div class="forecast-icon">
+                    <img src="https://openweathermap.org/img/wn/{{ f.icon }}@2x.png" alt="icon" width="48">
+                </div>
+                <div class="degree">{{ f.temp_max }}<sup>o</sup>C</div>
+                <small>{{ f.temp_min }}<sup>o</sup></small>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No forecast data available. Please check the city name or try again later.</p>
+{% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Copyright 2022, All rights reserved SIT</p>
+        </div>
+    </footer>
+</div>
+
+<script src="{% static 'js/jquery-1.11.1.min.js' %}"></script>
+<script src="{% static 'js/plugins.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
